@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
+use App\Http\Controllers\Controller;
 use App\Models\{Pelanggan, Kendaraan, DaftarService, DataService, Pembayaran};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -59,7 +60,7 @@ class ServiceApiController extends Controller
 
     public function showPelanggan($id)
     {
-        $data = Pelanggan::with('daftarServices')->find($id);
+        $data = Pelanggan::with('daftarServices')->find(urldecode($id));
         return $this->ambilSatu($data, "Pelanggan dengan ID {$id} tidak ditemukan");
     }
 
@@ -107,7 +108,8 @@ class ServiceApiController extends Controller
 
     public function showDaftarService($id)
     {
-        $data = DaftarService::with(['pelanggan', 'kendaraan'])->find($id);
+        $data = DaftarService::with(['pelanggan', 'kendaraan', 'dataServices', 'pembayarans'])
+            ->find(urldecode($id));
         return $this->ambilSatu($data, "Daftar service dengan ID {$id} tidak ditemukan");
     }
 
@@ -129,11 +131,17 @@ class ServiceApiController extends Controller
 
     public function showDataService($id)
     {
-        $data = DataService::with('daftarService')
-            ->where('id', $id)
-            ->orWhere('id_servis', $id)
-            ->first();
+        $data = DataService::with('daftarService')->find($id);
         return $this->ambilSatu($data, "Data service dengan ID {$id} tidak ditemukan");
+    }
+
+    public function showDataServiceByServis($idServis)
+    {
+        $data = DataService::with('daftarService')->where('id_servis', urldecode($idServis))->get();
+        if ($data->isEmpty()) {
+            return $this->ambilSatu(null, "Data service untuk ID servis {$idServis} tidak ditemukan");
+        }
+        return $this->ambil($data);
     }
 
     // ==================== 5. PEMBAYARAN ====================
@@ -154,10 +162,16 @@ class ServiceApiController extends Controller
 
     public function showPembayaran($id)
     {
-        $data = Pembayaran::with('daftarService')
-            ->where('id', $id)
-            ->orWhere('id_servis', $id)
-            ->first();
+        $data = Pembayaran::with('daftarService')->find($id);
         return $this->ambilSatu($data, "Data pembayaran dengan ID {$id} tidak ditemukan");
+    }
+
+    public function showPembayaranByServis($idServis)
+    {
+        $data = Pembayaran::with('daftarService')->where('id_servis', urldecode($idServis))->get();
+        if ($data->isEmpty()) {
+            return $this->ambilSatu(null, "Pembayaran untuk ID servis {$idServis} tidak ditemukan");
+        }
+        return $this->ambil($data);
     }
 }

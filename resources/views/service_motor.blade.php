@@ -465,7 +465,7 @@
                             <div class="table-responsive">
                                 <table class="table table-garage mb-0">
                                     <thead>
-                                        <tr><th>ID</th><th>Nama Lengkap</th><th>No HP</th><th>Alamat</th><th>Pekerjaan</th></tr>
+                                        <tr><th>ID</th><th>Nama Lengkap</th><th>No HP</th><th>Alamat</th><th>Pekerjaan</th><th>Aksi</th></tr>
                                     </thead>
                                     <tbody>
                                         @forelse($pelanggans as $p)
@@ -475,9 +475,10 @@
                                             <td>{{ $p->no_hp }}</td>
                                             <td>{{ $p->alamat }}</td>
                                             <td>{{ $p->pekerjaan }}</td>
+                                            <td><a href="{{ route('pelanggan.show', $p->id_pelanggan) }}" class="btn btn-sm btn-outline-dark"><i class="bi bi-eye me-1"></i>Detail</a></td>
                                         </tr>
                                         @empty
-                                        <tr><td colspan="5" class="text-center py-4 text-muted">Belum ada data pelanggan.</td></tr>
+                                        <tr><td colspan="6" class="text-center py-4 text-muted">Belum ada data pelanggan.</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
@@ -552,7 +553,7 @@
                             <div class="table-responsive">
                                 <table class="table table-garage mb-0">
                                     <thead>
-                                        <tr><th>No Plat</th><th>Jenis</th><th>No STNK</th><th>Tahun</th><th>Pemilik</th><th>Warna</th></tr>
+                                        <tr><th>No Plat</th><th>Jenis</th><th>No STNK</th><th>Tahun</th><th>Pemilik</th><th>Warna</th><th>Aksi</th></tr>
                                     </thead>
                                     <tbody>
                                         @forelse($kendaraans as $k)
@@ -563,9 +564,10 @@
                                             <td>{{ $k->tahun_pembuatan }}</td>
                                             <td class="fw-semibold">{{ $k->nama_pemilik }}</td>
                                             <td>{{ $k->warna_kendaraan }}</td>
+                                            <td><a href="{{ route('kendaraan.show', $k->no_plat) }}" class="btn btn-sm btn-outline-dark"><i class="bi bi-eye me-1"></i>Detail</a></td>
                                         </tr>
                                         @empty
-                                        <tr><td colspan="6" class="text-center py-4 text-muted">Belum ada data kendaraan.</td></tr>
+                                        <tr><td colspan="7" class="text-center py-4 text-muted">Belum ada data kendaraan.</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
@@ -639,7 +641,7 @@
                             <div class="table-responsive">
                                 <table class="table table-garage mb-0">
                                     <thead>
-                                        <tr><th>ID Servis</th><th>No Plat</th><th>ID Pelanggan</th><th>Nama Pelanggan</th><th>Keluhan</th><th>Tanggal</th></tr>
+                                        <tr><th>ID Servis</th><th>No Plat</th><th>ID Pelanggan</th><th>Nama Pelanggan</th><th>Keluhan</th><th>Tanggal</th><th>Aksi</th></tr>
                                     </thead>
                                     <tbody>
                                         @forelse($daftar_services as $ds)
@@ -650,9 +652,10 @@
                                             <td class="fw-bold">{{ $ds->pelanggan->nama_lengkap ?? '-' }}</td>
                                             <td>{{ $ds->keluhan }}</td>
                                             <td>{{ $ds->tanggal_servis }}</td>
+                                            <td><a href="{{ route('daftar-service.show', $ds->id_servis) }}" class="btn btn-sm btn-outline-dark"><i class="bi bi-eye me-1"></i>Detail</a></td>
                                         </tr>
                                         @empty
-                                        <tr><td colspan="6" class="text-center py-4 text-muted">Belum ada daftar servis.</td></tr>
+                                        <tr><td colspan="7" class="text-center py-4 text-muted">Belum ada daftar servis.</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
@@ -717,19 +720,21 @@
                             <div class="table-responsive">
                                 <table class="table table-garage mb-0">
                                     <thead>
-                                        <tr><th>ID Servis</th><th>Keluhan</th><th>Estimasi</th><th>Mekanik</th><th>Sparepart</th></tr>
+                                        <tr><th>ID Data</th><th>ID Servis</th><th>Keluhan</th><th>Estimasi</th><th>Mekanik</th><th>Sparepart</th><th>Aksi</th></tr>
                                     </thead>
                                     <tbody>
                                         @forelse($data_services as $dts)
                                         <tr>
+                                            <td>{{ $dts->id }}</td>
                                             <td><span class="tag-id">{{ $dts->id_servis }}</span></td>
                                             <td>{{ $dts->daftarService->keluhan ?? '-' }}</td>
                                             <td>{{ $dts->estimasi_service }}</td>
                                             <td class="fw-semibold">{{ $dts->nama_mekanik }}</td>
                                             <td>{{ $dts->sparepart_pengganti }}</td>
+                                            <td><a href="{{ route('data-service.show', $dts->id) }}" class="btn btn-sm btn-outline-dark"><i class="bi bi-eye me-1"></i>Detail</a></td>
                                         </tr>
                                         @empty
-                                        <tr><td colspan="5" class="text-center py-4 text-muted">Belum ada data service.</td></tr>
+                                        <tr><td colspan="7" class="text-center py-4 text-muted">Belum ada data service.</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>
@@ -797,18 +802,20 @@
                             <div class="table-responsive">
                                 <table class="table table-garage mb-0">
                                     <thead>
-                                        <tr><th>ID Servis</th><th>Jumlah Biaya</th><th>Jenis Pembayaran</th><th>Keterangan</th></tr>
+                                        <tr><th>ID Bayar</th><th>ID Servis</th><th>Jumlah Biaya</th><th>Jenis Pembayaran</th><th>Keterangan</th><th>Aksi</th></tr>
                                     </thead>
                                     <tbody>
                                         @forelse($pembayarans as $pb)
                                         <tr>
+                                            <td>{{ $pb->id }}</td>
                                             <td><span class="tag-id">{{ $pb->id_servis }}</span></td>
                                             <td class="fw-bold text-success">Rp {{ number_format($pb->jumlah_biaya, 0, ',', '.') }}</td>
                                             <td><span class="badge bg-dark text-warning">{{ $pb->jenis_pembayaran }}</span></td>
                                             <td>{{ $pb->keterangan ?? '-' }}</td>
+                                            <td><a href="{{ route('pembayaran.show', $pb->id) }}" class="btn btn-sm btn-outline-dark"><i class="bi bi-eye me-1"></i>Detail</a></td>
                                         </tr>
                                         @empty
-                                        <tr><td colspan="4" class="text-center py-4 text-muted">Belum ada data pembayaran.</td></tr>
+                                        <tr><td colspan="6" class="text-center py-4 text-muted">Belum ada data pembayaran.</td></tr>
                                         @endforelse
                                     </tbody>
                                 </table>

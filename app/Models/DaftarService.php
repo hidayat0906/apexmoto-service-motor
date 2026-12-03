@@ -16,4 +16,10 @@ class DaftarService extends Model
     public function kendaraan() {
         return $this->belongsTo(Kendaraan::class, 'no_plat', 'no_plat');
     }
+    public function dataServices() {
+        return $this->hasMany(DataService::class, 'id_servis', 'id_servis');
+    }
+    public function pembayarans() {
+        return $this->hasMany(Pembayaran::class, 'id_servis', 'id_servis');
+    }
 }

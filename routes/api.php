@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\ServiceApiController;
+use App\Http\Controllers\Api\ServiceApiController;
 use Illuminate\Support\Facades\Route;
 
 // Pelanggan
@@ -21,9 +21,11 @@ Route::get('/daftar-service/{id}',  [ServiceApiController::class, 'showDaftarSer
 // Data Service
 Route::post('/data-service',        [ServiceApiController::class, 'storeDataService']);
 Route::get('/data-service',         [ServiceApiController::class, 'getDataService']);
-Route::get('/data-service/{id}',    [ServiceApiController::class, 'showDataService']);
+Route::get('/data-service/servis/{id_servis}', [ServiceApiController::class, 'showDataServiceByServis']);
+Route::get('/data-service/{id}',    [ServiceApiController::class, 'showDataService'])->whereNumber('id');
 
 // Pembayaran
 Route::post('/pembayaran',          [ServiceApiController::class, 'storePembayaran']);
 Route::get('/pembayaran',           [ServiceApiController::class, 'getPembayaran']);
-Route::get('/pembayaran/{id}',      [ServiceApiController::class, 'showPembayaran']);
+Route::get('/pembayaran/servis/{id_servis}', [ServiceApiController::class, 'showPembayaranByServis']);
+Route::get('/pembayaran/{id}',      [ServiceApiController::class, 'showPembayaran'])->whereNumber('id');
